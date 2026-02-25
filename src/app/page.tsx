@@ -150,8 +150,8 @@ export default function Home() {
                     <p className="mt-2 text-sm text-muted">Made with {item.ingredients}</p>
                     <div className="mt-6 flex items-center justify-between">
                       <div>
-                        <p className="text-2xl font-bold text-primary">{item.price}</p>
-                        {item.altPrice && <p className="text-[10px] font-medium text-muted">1kg: {item.altPrice}</p>}
+                        <p className="text-2xl font-bold text-primary">500g: {item.price}</p>
+                        {item.altPrice && <p className="text-sm font-medium text-muted">1kg: {item.altPrice}</p>}
                       </div>
                       <a
                         href="https://wa.me/c/918500054741"
