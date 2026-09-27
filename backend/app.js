@@ -14,7 +14,6 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 const app = express();
-const HOST = process.env.HOST || '0.0.0.0';
 const PORT = process.env.PORT || 4000;
 const JWT_SECRET = process.env.JWT_SECRET || 'desicraves-dev-secret-change-me';
 const DB_NAME = process.env.DB_NAME || 'desicraves';
@@ -965,8 +964,8 @@ app.put('/api/admin/orders/:id/status', authenticateToken, requireAdmin, async (
 });
 
 if (require.main === module) {
-  app.listen(PORT, HOST, () => {
-    console.log(`Server is running on http://${HOST}:${PORT}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server is running on http://0.0.0.0:${PORT}`);
   });
 }
 
