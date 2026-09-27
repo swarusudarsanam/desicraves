@@ -42,14 +42,16 @@ export default function AdminPage() {
   const [loginForm, setLoginForm] = useState({ email: "admin@desicraves.com", password: "admin123" });
 
   const normalizeText = (value?: string) => String(value || "").trim().toLowerCase();
+  const isActiveOrder = (status?: string) => status !== "Delivered" && status !== "Cancelled";
 
   const usersWithOrders = new Set(
     users
       .filter((user) =>
         orders.some(
           (order) =>
-            normalizeText(order.customerEmail) === normalizeText(user.email) ||
-            normalizeText(order.customerName) === normalizeText(user.name)
+            isActiveOrder(order.status) &&
+            (normalizeText(order.customerEmail) === normalizeText(user.email) ||
+              normalizeText(order.customerName) === normalizeText(user.name))
         )
       )
       .map((user) => user.id)
@@ -64,36 +66,47 @@ export default function AdminPage() {
     return [user.name, user.email, user.id].some((field) => String(field || "").toLowerCase().includes(query));
   });
 
-  const filteredOrders = orders.filter((order) => {
-    const matchesSelectedUser = !selectedUser
-      ? true
-      : normalizeText(selectedUser.email) === normalizeText(order.customerEmail) ||
-        normalizeText(selectedUser.name) === normalizeText(order.customerName);
+  const filteredOrders = [...orders]
+    .filter((order) => {
+      const matchesSelectedUser = !selectedUser
+        ? true
+        : normalizeText(selectedUser.email) === normalizeText(order.customerEmail) ||
+          normalizeText(selectedUser.name) === normalizeText(order.customerName);
 
-    const matchesTab =
-      activeTab === "delivered"
-        ? order.status === "Delivered" || order.status === "Cancelled"
-        : activeTab === "orders"
-          ? order.status !== "Delivered" && order.status !== "Cancelled"
-          : true;
+      const matchesTab =
+        activeTab === "delivered"
+          ? order.status === "Delivered" || order.status === "Cancelled"
+          : activeTab === "orders"
+            ? isActiveOrder(order.status)
+            : true;
 
-    const query = searchTerm.trim().toLowerCase();
-    const matchesSearch = !query
-      ? true
-      : [
-          order.id,
-          order.customerName,
-          order.customerEmail,
-          order.phone,
-          order.status,
-          order.address,
-          order.note,
-          String(order.total || ""),
-          order.items.map((item) => `${item.name} ${item.quantity}`).join(" "),
-        ].some((field) => String(field || "").toLowerCase().includes(query));
+      const query = searchTerm.trim().toLowerCase();
+      const matchesSearch = !query
+        ? true
+        : [
+            order.id,
+            order.customerName,
+            order.customerEmail,
+            order.phone,
+            order.status,
+            order.address,
+            order.note,
+            String(order.total || ""),
+            order.items.map((item) => `${item.name} ${item.quantity}`).join(" "),
+          ].some((field) => String(field || "").toLowerCase().includes(query));
 
-    return matchesSelectedUser && matchesTab && matchesSearch;
-  });
+      return matchesSelectedUser && matchesTab && matchesSearch;
+    })
+    .sort((a, b) => {
+      const aTime = new Date(a.createdAt || 0).getTime();
+      const bTime = new Date(b.createdAt || 0).getTime();
+
+      if (Number.isNaN(aTime) || Number.isNaN(bTime)) {
+        return 0;
+      }
+
+      return bTime - aTime;
+    });
 
   useEffect(() => {
     const token = localStorage.getItem("desicraves_admin_token");

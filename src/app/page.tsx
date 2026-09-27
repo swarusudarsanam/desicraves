@@ -57,7 +57,7 @@ export default function Home() {
     }
 
     try {
-      const response = await fetch("http://localhost:4000/api/cart", {
+      const response = await fetch(`${API_BASE_URL}/api/cart`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -169,7 +169,7 @@ export default function Home() {
     }
 
     try {
-      const response = await fetch("http://localhost:4000/api/cart/add", {
+      const response = await fetch(`${API_BASE_URL}/api/cart/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -203,7 +203,7 @@ export default function Home() {
 
     if (token) {
       try {
-        await fetch("http://localhost:4000/api/auth/logout", {
+        await fetch(`${API_BASE_URL}/api/auth/logout`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

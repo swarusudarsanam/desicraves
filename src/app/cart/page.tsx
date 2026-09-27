@@ -12,6 +12,8 @@ type CartItem = {
   quantity: number;
 };
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+
 export default function CartPage() {
   const [cart, setCart] = useState<CartItem[]>([]);
 
@@ -23,7 +25,7 @@ export default function CartPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:4000/api/cart", {
+      const response = await fetch(`${API_BASE_URL}/api/cart`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -52,7 +54,7 @@ export default function CartPage() {
     if (!token) return;
 
     const safeQuantity = Math.max(0, nextQuantity);
-    const response = await fetch("http://localhost:4000/api/cart/update", {
+    const response = await fetch(`${API_BASE_URL}/api/cart/update`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -80,7 +82,7 @@ export default function CartPage() {
     const token = localStorage.getItem("desicraves_token");
     if (!token) return;
 
-    const response = await fetch(`http://localhost:4000/api/cart/${id}`, {
+    const response = await fetch(`${API_BASE_URL}/api/cart/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`,

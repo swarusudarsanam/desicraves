@@ -12,6 +12,8 @@ type CartItem = {
   quantity: number;
 };
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+
 export default function CheckoutPage() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [form, setForm] = useState({
@@ -34,7 +36,7 @@ export default function CheckoutPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:4000/api/cart", {
+      const response = await fetch(`${API_BASE_URL}/api/cart`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -73,7 +75,7 @@ export default function CheckoutPage() {
     }
 
     try {
-      const cartResponse = await fetch("http://localhost:4000/api/cart", {
+      const cartResponse = await fetch(`${API_BASE_URL}/api/cart`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -89,7 +91,7 @@ export default function CheckoutPage() {
       const storedUser = localStorage.getItem("desicraves_user");
       const parsedUser = storedUser ? JSON.parse(storedUser) : {};
 
-      const response = await fetch("http://localhost:4000/api/orders/checkout", {
+      const response = await fetch(`${API_BASE_URL}/api/orders/checkout`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
